@@ -55,7 +55,12 @@ class DetailMoveiActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        filmItem = ((intent.getSerializableExtra("object") as? FilmItemModel)!!)
+        val item = intent.getSerializableExtra("object") as? FilmItemModel
+        if (item == null) {
+            finish()
+            return
+        }
+        filmItem = item
 
         setContent {
             DetailScreen(filmItem) {
