@@ -7,6 +7,7 @@ import com.google.firebase.database.DataSnapshot
 import com.google.firebase.database.DatabaseError
 import com.google.firebase.database.FirebaseDatabase
 import com.google.firebase.database.ValueEventListener
+import android.util.Log
 
 
 class MainRepository {
@@ -32,7 +33,7 @@ class MainRepository {
             }
 
             override fun onCancelled(error: DatabaseError) {
-
+                Log.e("MainRepository", "Failed to load upcoming: ${error.message}")
             }
         })
         return listData
@@ -58,7 +59,7 @@ class MainRepository {
             }
 
             override fun onCancelled(error: DatabaseError) {
-
+                Log.e("MainRepository", "Failed to load items: ${error.message}")
             }
         })
         return listData

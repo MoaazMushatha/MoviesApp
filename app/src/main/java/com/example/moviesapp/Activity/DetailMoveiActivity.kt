@@ -55,7 +55,12 @@ class DetailMoveiActivity : BaseActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        filmItem = ((intent.getSerializableExtra("object") as? FilmItemModel)!!)
+        filmItem = if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
+            intent.getSerializableExtra("object", FilmItemModel::class.java)!!
+        } else {
+            @Suppress("DEPRECATION")
+            intent.getSerializableExtra("object") as FilmItemModel
+        }
 
         setContent {
             DetailScreen(filmItem) {
